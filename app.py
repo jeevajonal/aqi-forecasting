@@ -44,7 +44,14 @@ saved = load_model()
 st.title("India AQI Forecast and Pollution Dashboard")
 
 query = st.sidebar.text_input("Type any city or town in India", "Chennai")
-matches = find(query.strip()) if len(query.strip()) >= 2 else []
+OLD_NAMES = {"bangalore": "Bengaluru", "bombay": "Mumbai", "madras": "Chennai",
+             "calcutta": "Kolkata", "mysore": "Mysuru", "mangalore": "Mangaluru",
+             "trivandrum": "Thiruvananthapuram", "cochin": "Kochi", "poona": "Pune",
+             "gurgaon": "Gurugram", "trichy": "Tiruchirappalli", "pondicherry": "Puducherry",
+             "vizag": "Visakhapatnam", "baroda": "Vadodara", "allahabad": "Prayagraj"}
+typed = query.strip()
+name = OLD_NAMES.get(typed.lower(), typed)
+matches = find(name) if len(name) >= 2 else []
 if not matches:
     st.warning("No place found. Check the spelling.")
     st.stop()
@@ -123,3 +130,4 @@ with tab3:
 st.caption(f"Data: CAMS global model via Open-Meteo.com (about 45 km grid), not ground station "
            f"readings. Today's value includes forecast hours for the rest of the day. "
            f"Model: {saved['name']}, trained up to {saved['trained_until']}.")
+
