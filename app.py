@@ -5,7 +5,7 @@ import shap
 
 st.title("AQI Forecasting and Pollution Analysis")
 
-saved = joblib.load('aqi_model.pkl')
+saved = joblib.load('model_v2.pkl')
 model, features = saved['model'], saved['features']
 data = pd.read_csv('cleaned_data.csv', parse_dates=['Date'])
 
